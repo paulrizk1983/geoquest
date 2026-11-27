@@ -1,5 +1,5 @@
 /* GeoQuest offline cache. Bump VERSION when publishing an update. */
-const VERSION='gq-v3-1';
+const VERSION='gq-v3-2';
 const ASSETS=['./',"app.js","art.js","data/countries.json","data/flags.json","data/places.json","data/world.json","fonts/fredoka-latin-500-normal.woff2","fonts/fredoka-latin-600-normal.woff2","fonts/fredoka-latin-700-normal.woff2","fonts/nunito-latin-500-normal.woff2","fonts/nunito-latin-700-normal.woff2","fonts/nunito-latin-800-normal.woff2","icons/apple-180.png","icons/icon-192.png","icons/icon-512.png","icons/maskable-512.png","index.html","manifest.webmanifest","vendor/d3.min.js","vendor/globe.gl.min.js","vendor/peerjs.min.js"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k!=='gq-photos').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
